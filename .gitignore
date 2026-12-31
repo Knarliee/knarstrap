@@ -1,0 +1,13 @@
+node_modules/
+dist/
+release/
+docs/downloads/
+.freebuff/
+.cloud-attachments/
+*.log
+__pycache__/
+
+# Other local projects in this workspace (not part of Knarstrap)
+discord-video-bot/
+fortnite-launcher/
+rig/

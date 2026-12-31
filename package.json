@@ -1,0 +1,17 @@
+{
+  "name": "knarstrap",
+  "productName": "Knarstrap",
+  "version": "1.0.0",
+  "description": "Roblox launcher: Corestrap-style FFlags and mods, Pirxcy skies and weather, custom caches, and a Spotify panel.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "package": "node build.mjs",
+    "release": "node scripts/build-releases.mjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^33.0.0",
+    "rcedit": "^5.0.2"
+  }
+}

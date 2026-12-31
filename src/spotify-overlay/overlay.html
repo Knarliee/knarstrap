@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'">
+  <title>Knarstrap Spotify</title>
+  <link rel="stylesheet" href="overlay.css">
+</head>
+<body>
+  <div class="pill">
+    <div class="art">♫</div>
+    <div class="meta">
+      <div class="title" id="title">Nothing playing</div>
+      <div class="artist" id="artist">Open Spotify and play a song</div>
+    </div>
+    <div class="ctrls">
+      <button id="prev" title="Previous">⏮</button>
+      <button id="toggle" class="main" title="Play or pause">▶</button>
+      <button id="next" title="Next">⏭</button>
+      <button id="close" class="close" title="Hide overlay">✕</button>
+    </div>
+  </div>
+  <script src="overlay.js"></script>
+</body>
+</html>

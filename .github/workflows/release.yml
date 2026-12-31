@@ -1,0 +1,88 @@
+name: Build release downloads
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows x64
+            os: windows-latest
+            targets: win32-x64
+          - name: Linux x64
+            os: ubuntu-latest
+            targets: linux-x64
+          - name: macOS Intel and Apple silicon
+            os: macos-latest
+            targets: darwin-x64,darwin-arm64
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Build the downloads
+        run: node scripts/build-releases.mjs --targets=${{ matrix.targets }} --no-checksums --out=release
+
+      - name: Save the downloads
+        uses: actions/upload-artifact@v4
+        with:
+          name: Knarstrap-${{ matrix.targets }}
+          path: |
+            release/Knarstrap-*.zip
+            release/Knarstrap-*.tar.gz
+          if-no-files-found: error
+
+  publish:
+    name: Publish the GitHub Release
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Get all downloads
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Make the checksum file
+        run: |
+          mkdir -p release
+          find artifacts -type f \( -name '*.zip' -o -name '*.tar.gz' \) -exec cp {} release/ \;
+          cd release
+          sha256sum * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Create or update the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" release/* --clobber
+          else
+            gh release create "$TAG" release/* --title "Knarstrap $TAG" --generate-notes
+          fi

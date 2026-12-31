@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="48%" r="62%">
+      <stop offset="0" stop-color="#14284f"/>
+      <stop offset="0.5" stop-color="#0a1429"/>
+      <stop offset="1" stop-color="#05080f"/>
+    </radialGradient>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d9efff"/>
+      <stop offset="0.32" stop-color="#7cbfff"/>
+      <stop offset="0.66" stop-color="#2f6fe0"/>
+      <stop offset="1" stop-color="#16337a"/>
+    </linearGradient>
+    <linearGradient id="disk" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1a3b8f" stop-opacity="0"/>
+      <stop offset="0.22" stop-color="#2f6fe0" stop-opacity="0.85"/>
+      <stop offset="0.5" stop-color="#a9d8ff"/>
+      <stop offset="0.78" stop-color="#2f6fe0" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#1a3b8f" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="diskFront" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1a3b8f" stop-opacity="0"/>
+      <stop offset="0.25" stop-color="#4f97ff" stop-opacity="0.95"/>
+      <stop offset="0.5" stop-color="#dcefff"/>
+      <stop offset="0.75" stop-color="#4f97ff" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#1a3b8f" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="hole" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#010308"/>
+      <stop offset="0.7" stop-color="#040811"/>
+      <stop offset="1" stop-color="#0a1630"/>
+    </radialGradient>
+    <radialGradient id="core" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#04070f"/>
+      <stop offset="0.8" stop-color="#060c1a"/>
+      <stop offset="1" stop-color="#10244c"/>
+    </radialGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <clipPath id="round">
+      <rect width="512" height="512" rx="112"/>
+    </clipPath>
+    <clipPath id="lower">
+      <rect x="0" y="256" width="512" height="256"/>
+    </clipPath>
+    <clipPath id="upper">
+      <rect x="0" y="0" width="512" height="256"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#round)">
+    <rect width="512" height="512" fill="url(#bg)"/>
+
+    <!-- stars -->
+    <g fill="#cfe0ff">
+      <circle cx="72" cy="92" r="1.5" opacity="0.5"/>
+      <circle cx="432" cy="72" r="1.2" opacity="0.42"/>
+      <circle cx="462" cy="184" r="1.7" opacity="0.32"/>
+      <circle cx="58" cy="356" r="1.3" opacity="0.45"/>
+      <circle cx="120" cy="444" r="1.1" opacity="0.36"/>
+      <circle cx="422" cy="432" r="1.6" opacity="0.4"/>
+      <circle cx="382" cy="112" r="1" opacity="0.32"/>
+      <circle cx="102" cy="182" r="0.9" opacity="0.3"/>
+      <circle cx="300" cy="50" r="1.3" opacity="0.36"/>
+      <circle cx="490" cy="302" r="1.1" opacity="0.3"/>
+      <circle cx="34" cy="252" r="1.1" opacity="0.36"/>
+      <circle cx="232" cy="480" r="1.2" opacity="0.3"/>
+      <circle cx="410" cy="332" r="0.8" opacity="0.3"/>
+      <circle cx="168" cy="46" r="1" opacity="0.28"/>
+    </g>
+
+    <!-- deep space glow under the disk -->
+    <circle cx="256" cy="256" r="196" fill="#1a3d80" opacity="0.28" filter="url(#soft)"/>
+
+    <!-- back of the accretion disk -->
+    <g transform="rotate(-18 256 256)" filter="url(#glow)">
+      <ellipse cx="256" cy="256" rx="236" ry="68" fill="none" stroke="url(#disk)" stroke-width="16" opacity="0.95"/>
+      <ellipse cx="256" cy="256" rx="214" ry="56" fill="none" stroke="#5aa6ff" stroke-width="5" opacity="0.65" stroke-dasharray="150 50 80 40"/>
+      <ellipse cx="256" cy="256" rx="248" ry="80" fill="none" stroke="#2a5fc4" stroke-width="4" opacity="0.5" stroke-dasharray="52 32"/>
+    </g>
+
+    <!-- black hole core -->
+    <circle cx="256" cy="256" r="186" fill="url(#core)"/>
+    <circle cx="256" cy="256" r="182" fill="none" stroke="url(#frame)" stroke-width="4" opacity="0.45" filter="url(#soft)"/>
+    <circle cx="256" cy="256" r="176" fill="none" stroke="#8fd0ff" stroke-width="1.5" opacity="0.32"/>
+
+    <!-- tilted Roblox-style square ring -->
+    <g transform="rotate(15 256 256)">
+      <rect x="146" y="146" width="220" height="220" rx="34" fill="url(#frame)"/>
+      <rect x="146" y="146" width="220" height="220" rx="34" fill="none" stroke="#eef8ff" stroke-opacity="0.5" stroke-width="2.5"/>
+      <rect x="204" y="204" width="104" height="104" rx="12" fill="url(#hole)"/>
+      <rect x="204" y="204" width="104" height="104" rx="12" fill="none" stroke="#9fd8ff" stroke-opacity="0.4" stroke-width="3"/>
+    </g>
+
+    <!-- front of the accretion disk crosses in front of the ring -->
+    <g transform="rotate(-18 256 256)">
+      <g clip-path="url(#lower)" filter="url(#glow)">
+        <ellipse cx="256" cy="256" rx="236" ry="68" fill="none" stroke="url(#diskFront)" stroke-width="14" opacity="0.95"/>
+        <ellipse cx="256" cy="256" rx="220" ry="59" fill="none" stroke="#e4f3ff" stroke-width="3" opacity="0.75" stroke-dasharray="96 64 34 26"/>
+      </g>
+      <g clip-path="url(#upper)" opacity="0.4">
+        <ellipse cx="256" cy="256" rx="236" ry="68" fill="none" stroke="#3c7fe8" stroke-width="8" filter="url(#glow)"/>
+      </g>
+    </g>
+
+    <!-- inner edge highlight -->
+    <rect width="512" height="512" rx="112" fill="none" stroke="#bfe0ff" stroke-opacity="0.16" stroke-width="3"/>
+  </g>
+</svg>

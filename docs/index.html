@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Knarstrap — Roblox performance suite for Windows, macOS and Linux</title>
+  <meta name="description" content="Knarstrap is a portable Roblox performance suite: FPS Boost FastFlags, blurry textures and meshes, sky shaders, in-game weather, cache packs and a Spotify dock. Download for Windows 10/11, macOS and Linux.">
+  <meta name="theme-color" content="#04070f">
+  <meta property="og:title" content="Knarstrap — More frames. Less waiting.">
+  <meta property="og:description" content="FPS Boost, blurry textures and meshes, skies, in-game weather, FastFlags and Spotify in one desktop app. Portable builds for Windows, macOS and Linux.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body data-version="1.0.0">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap nav-wrap">
+      <a class="brand" href="#top" aria-label="Knarstrap home">
+        <img src="assets/icon.svg" alt="" width="38" height="38">
+        <span class="brand-text"><strong>Knarstrap</strong><small>Roblox performance suite</small></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="Main">
+        <a href="#download">Download</a>
+        <a href="#features">Features</a>
+        <a href="#boost">FPS Boost</a>
+        <a href="#skies">Skies</a>
+        <a href="#flags">FastFlags</a>
+        <a href="#spotify">Spotify</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-gh" data-source-link href="#" target="_blank" rel="noopener" hidden>GitHub <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-primary btn-sm nav-cta" href="#download">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true">
+        <canvas id="stars"></canvas>
+        <div class="glow g1"></div>
+        <div class="glow g2"></div>
+        <div class="blackhole"><span class="bh-disk"></span><span class="bh-core"></span></div>
+        <div class="grid-fade"></div>
+      </div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="live-dot"></span> Roblox performance suite <span class="sep">/</span> Version 1.0.0</p>
+          <h1 id="hero-title">More frames.<br><span class="grad">Less waiting.</span><br>Straight into Roblox.</h1>
+          <p class="lead">Knarstrap puts FPS FastFlags, blurry textures and meshes, sky shaders, in-game weather and a Spotify dock in one dark desktop app. Set your flags, press launch, and Roblox Player starts directly. No Corestrap window gets in the way.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg hero-dl" id="heroDownload" data-release="Knarstrap-1.0.0-Windows-x64.zip" href="downloads/Knarstrap-1.0.0-Windows-x64.zip" download>
+              <span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16"/></svg></span>
+              <span class="btn-stack"><small>Download for</small><strong id="heroOs">Windows 10 / 11</strong></span>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#download">See all downloads <span aria-hidden="true">↓</span></a>
+          </div>
+          <ul class="hero-points" aria-label="Highlights">
+            <li><span class="tick" aria-hidden="true">✓</span> Portable, no installer</li>
+            <li><span class="tick" aria-hidden="true">✓</span> No code injection</li>
+            <li><span class="tick" aria-hidden="true">✓</span> 4 builds for 3 systems</li>
+          </ul>
+          <dl class="hero-stats">
+            <div><dt>37</dt><dd>FastFlags in Max FPS</dd></div>
+            <div><dt>10</dt><dd>FPS boosters</dd></div>
+            <div><dt>22</dt><dd>sky &amp; weather shaders</dd></div>
+            <div><dt>6</dt><dd>pages in one app</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <div class="orbit orbit-a" aria-hidden="true"></div>
+          <div class="orbit orbit-b" aria-hidden="true"></div>
+          <figure class="app-shot">
+            <div class="shot-bar" aria-hidden="true">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="shot-title">Knarstrap <span>/</span> FPS Boost</span>
+              <span class="shot-pill">v1.0.0</span>
+            </div>
+            <img src="assets/screenshot-boost.png" alt="The Knarstrap FPS Boost page, with profiles, frame rate cap, texture quality and booster switches." width="1280" height="800">
+          </figure>
+          <div class="float-card fc-a" aria-hidden="true">
+            <span class="fc-ico"><svg viewBox="0 0 16 16"><path d="M8.9 1.8 4.1 8.7h3l-.9 5.5 4.9-7.1H8z"/></svg></span>
+            <span><small>Frame cap</small><strong>Uncapped</strong></span>
+          </div>
+          <div class="float-card fc-b" aria-hidden="true">
+            <span class="fc-ico"><svg viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M2.5 8h11M8 2.5v11"/></svg></span>
+            <span><small>Textures</small><strong>Blurry</strong></span>
+          </div>
+          <div class="float-card fc-c" aria-hidden="true">
+            <span class="live-dot"></span>
+            <span><small>Launch path</small><strong>Roblox Player direct</strong></span>
+          </div>
+        </div>
+      </div>
+      <div class="wrap platform-strip" aria-label="Supported systems">
+        <span class="strip-label">Runs on</span>
+        <span class="strip-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.2 10.6 4v7.1H3zM11.8 3.8 21 2.4v8.7h-9.2zM3 12.3h7.6V19L3 17.9zM11.8 12.3H21v8.7l-9.2-1.4z"/></svg> Windows 10 / 11</span>
+        <span class="strip-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.7c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.6-1.3-.1-2.5.8-3.2.8-.7 0-1.7-.8-2.8-.8-1.4 0-2.8.8-3.5 2.1-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.8 2.1 1.1 0 1.5-.7 2.9-.7s1.7.7 2.9.7c1.2 0 2-1 2.7-2 .8-1.2 1.2-2.3 1.2-2.4 0 0-2.3-.9-2.9-3.6zM14.4 6.3c.6-.8 1-1.8.9-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-.9 2.8 1 .1 2-.6 2.7-1.3z"/></svg> macOS Intel &amp; Apple silicon</span>
+        <span class="strip-item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="m7 8 3 3-3 3M13 14h4"/></svg> Linux x64</span>
+        <span class="strip-note">Portable builds · No installer · No account</span>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD -->
+    <section class="section" id="download">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Downloads</p>
+          <h2>Pick your system. Unzip. Open.</h2>
+          <p>Every build is a portable package of Knarstrap 1.0.0, with the same dark app window and no installer. The Windows 10/11 build has the full Roblox feature set. The macOS and Linux builds open the app and its optional Spotify account tools.</p>
+        </div>
+
+        <div class="dl-grid">
+          <article class="dl-card dl-feature reveal" data-os-card="win">
+            <div class="dl-top">
+              <span class="os-badge win"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.2 10.6 4v7.1H3zM11.8 3.8 21 2.4v8.7h-9.2zM3 12.3h7.6V19L3 17.9zM11.8 12.3H21v8.7l-9.2-1.4z"/></svg></span>
+              <span class="tag tag-hot">Full feature set</span>
+            </div>
+            <h3>Windows 10 / 11</h3>
+            <p class="dl-meta">64-bit (x64) <span>·</span> Portable ZIP</p>
+            <p class="dl-copy">The complete Knarstrap. Launch Roblox Player directly with your FastFlags, use FPS Boost profiles and boosters, make textures and meshes blurry, apply skies and weather, manage cache packs and control Spotify on your PC.</p>
+            <ul class="check-list">
+              <li>Launch Roblox, join games and save favorites</li>
+              <li>FPS Boost, FastFlags, Skies &amp; Weather</li>
+              <li>Spotify on-PC controls, mini overlay and account tools</li>
+            </ul>
+            <div class="dl-foot">
+              <a class="btn btn-primary btn-block" data-release="Knarstrap-1.0.0-Windows-x64.zip" href="downloads/Knarstrap-1.0.0-Windows-x64.zip" download>
+                <span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16"/></svg></span>
+                Download for Windows <span class="file-size" data-file-size="win32-x64">113 MB</span>
+              </a>
+              <p class="dl-file"><code>Knarstrap-1.0.0-Windows-x64.zip</code></p>
+            </div>
+          </article>
+
+          <article class="dl-card reveal" data-os-card="mac-arm">
+            <div class="dl-top">
+              <span class="os-badge apple"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.7c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.6-1.3-.1-2.5.8-3.2.8-.7 0-1.7-.8-2.8-.8-1.4 0-2.8.8-3.5 2.1-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.8 2.1 1.1 0 1.5-.7 2.9-.7s1.7.7 2.9.7c1.2 0 2-1 2.7-2 .8-1.2 1.2-2.3 1.2-2.4 0 0-2.3-.9-2.9-3.6zM14.4 6.3c.6-.8 1-1.8.9-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-.9 2.8 1 .1 2-.6 2.7-1.3z"/></svg></span>
+              <span class="tag">App + Spotify tools</span>
+            </div>
+            <h3>macOS <span class="thin">Apple silicon</span></h3>
+            <p class="dl-meta">M1, M2, M3, M4 and later <span>·</span> ZIP</p>
+            <p class="dl-copy">For Apple silicon Macs on macOS 10.15 or newer. Opens the Knarstrap window, where you can connect your own Spotify developer app to search songs and playlists and open them in Spotify.</p>
+            <ul class="check-list">
+              <li>Knarstrap app window</li>
+              <li>Spotify account search, playlists and open-in-app</li>
+              <li>Roblox launch, flags and skies need Windows</li>
+            </ul>
+            <div class="dl-foot">
+              <a class="btn btn-secondary btn-block" data-release="Knarstrap-1.0.0-macOS-arm64.zip" href="downloads/Knarstrap-1.0.0-macOS-arm64.zip" download>
+                <span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16"/></svg></span>
+                Download for Apple silicon <span class="file-size" data-file-size="darwin-arm64">98 MB</span>
+              </a>
+              <p class="dl-file"><code>Knarstrap-1.0.0-macOS-arm64.zip</code></p>
+            </div>
+          </article>
+
+          <article class="dl-card reveal" data-os-card="linux">
+            <div class="dl-top">
+              <span class="os-badge linux"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="m7 8 3 3-3 3M13 14h4"/></svg></span>
+              <span class="tag">App + Spotify tools</span>
+            </div>
+            <h3>Linux <span class="thin">x64</span></h3>
+            <p class="dl-meta">64-bit desktop <span>·</span> Portable tar.gz</p>
+            <p class="dl-copy">For 64-bit Linux desktops. Opens the Knarstrap window and its optional Spotify account tools. Roblox has no official Linux client, so the Roblox launch and Windows mod tools are not in this build.</p>
+            <ul class="check-list">
+              <li>Knarstrap app window</li>
+              <li>Spotify account search, playlists and open-in-app</li>
+              <li>Roblox launch, flags and skies need Windows</li>
+            </ul>
+            <div class="dl-foot">
+              <a class="btn btn-secondary btn-block" data-release="Knarstrap-1.0.0-Linux-x64.tar.gz" href="downloads/Knarstrap-1.0.0-Linux-x64.tar.gz" download>
+                <span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16"/></svg></span>
+                Download for Linux <span class="file-size" data-file-size="linux-x64">104 MB</span>
+              </a>
+              <p class="dl-file"><code>Knarstrap-1.0.0-Linux-x64.tar.gz</code></p>
+            </div>
+          </article>
+
+          <article class="dl-card reveal" data-os-card="mac-x64">
+            <div class="dl-top">
+              <span class="os-badge apple"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.7c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.6-1.3-.1-2.5.8-3.2.8-.7 0-1.7-.8-2.8-.8-1.4 0-2.8.8-3.5 2.1-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.8 2.1 1.1 0 1.5-.7 2.9-.7s1.7.7 2.9.7c1.2 0 2-1 2.7-2 .8-1.2 1.2-2.3 1.2-2.4 0 0-2.3-.9-2.9-3.6zM14.4 6.3c.6-.8 1-1.8.9-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-.9 2.8 1 .1 2-.6 2.7-1.3z"/></svg></span>
+              <span class="tag">App + Spotify tools</span>
+            </div>
+            <h3>macOS <span class="thin">Intel</span></h3>
+            <p class="dl-meta">Intel-based Mac <span>·</span> ZIP</p>
+            <p class="dl-copy">For Intel Macs on macOS 10.15 or newer. The same Knarstrap window and optional Spotify account tools. Use this build if your Mac does not have an Apple silicon chip.</p>
+            <ul class="check-list">
+              <li>Knarstrap app window</li>
+              <li>Spotify account search, playlists and open-in-app</li>
+              <li>Roblox launch, flags and skies need Windows</li>
+            </ul>
+            <div class="dl-foot">
+              <a class="btn btn-secondary btn-block" data-release="Knarstrap-1.0.0-macOS-x64.zip" href="downloads/Knarstrap-1.0.0-macOS-x64.zip" download>
+                <span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16"/></svg></span>
+                Download for Intel Mac <span class="file-size" data-file-size="darwin-x64">102 MB</span>
+              </a>
+              <p class="dl-file"><code>Knarstrap-1.0.0-macOS-x64.zip</code></p>
+            </div>
+          </article>
+        </div>
+
+        <div class="dl-note reveal">
+          <p><span class="note-ico" aria-hidden="true">#</span> Checksums: every archive has a SHA-256 hash in <a data-release="SHA256SUMS.txt" href="downloads/SHA256SUMS.txt" download><code>SHA256SUMS.txt</code></a>.</p>
+          <p class="dl-note-right">Builds are unsigned. <a data-releases-link href="#" target="_blank" rel="noopener" hidden>See all files on GitHub Releases <span aria-hidden="true">↗</span></a></p>
+        </div>
+
+        <div class="install-head reveal">
+          <p class="kicker">First start</p>
+          <h2>How to open it on your system</h2>
+        </div>
+        <div class="install-grid">
+          <article class="install-card reveal" data-install-card="win">
+            <div class="install-top"><span class="step-os">Windows</span><span class="step-num">01</span></div>
+            <h3>Unzip and run</h3>
+            <ol class="steps">
+              <li>Download <code>Knarstrap-1.0.0-Windows-x64.zip</code> and unzip it.</li>
+              <li>Open the <code>Knarstrap</code> folder and run <code>Knarstrap.exe</code>.</li>
+              <li>Install Roblox Player, Corestrap and rbxcache on this PC. Knarstrap finds them in your local app data.</li>
+              <li>Close Roblox, pick a profile in FPS Boost, then press <b>Launch Roblox</b> in Knarstrap.</li>
+            </ol>
+            <p class="tip"><b>SmartScreen tip:</b> the build is not signed, so Windows may show a warning. Click <b>More info</b> → <b>Run anyway</b> only if you trust where you got the file.</p>
+          </article>
+
+          <article class="install-card reveal" data-install-card="mac-arm">
+            <div class="install-top"><span class="step-os">macOS</span><span class="step-num">02</span></div>
+            <h3>Unzip and open the app</h3>
+            <ol class="steps">
+              <li>Download the build for your Mac: <b>Apple silicon</b> or <b>Intel</b>.</li>
+              <li>Unzip the file. You get a folder named <code>Knarstrap</code> with <code>Knarstrap.app</code> inside.</li>
+              <li>Move <code>Knarstrap.app</code> to Applications, then open it.</li>
+              <li>If macOS blocks the unsigned app, right-click <code>Knarstrap.app</code> → <b>Open</b>, or allow it in <b>System Settings → Privacy &amp; Security</b>.</li>
+            </ol>
+            <p class="tip"><b>Note:</b> the macOS build opens the app window and supports Spotify account search. Roblox launch, FastFlags, FPS Boost and skies need the Windows build. If macOS says the app is damaged, run <code>xattr -dr com.apple.quarantine /Applications/Knarstrap.app</code> in Terminal, then <code>codesign --force --deep --sign - /Applications/Knarstrap.app</code>.</p>
+          </article>
+
+          <article class="install-card reveal" data-install-card="linux">
+            <div class="install-top"><span class="step-os">Linux</span><span class="step-num">03</span></div>
+            <h3>Extract and start</h3>
+            <ol class="steps">
+              <li>Download <code>Knarstrap-1.0.0-Linux-x64.tar.gz</code>.</li>
+              <li>Extract it: <code>tar -xzf Knarstrap-1.0.0-Linux-x64.tar.gz</code>.</li>
+              <li>Run the app: <code>./Knarstrap/Knarstrap</code>.</li>
+              <li>If your system blocks the Chromium sandbox, start it with <code>./Knarstrap/Knarstrap --no-sandbox</code>.</li>
+            </ol>
+            <p class="tip"><b>Note:</b> the Linux build opens the app window and supports Spotify account search. Roblox has no official Linux client, so launch, FastFlags, FPS Boost and skies need Windows.</p>
+          </article>
+        </div>
+
+        <div class="compat-block reveal">
+          <div class="compat-head">
+            <div>
+              <p class="kicker">What works where</p>
+              <h2>Feature support by system</h2>
+            </div>
+            <p class="compat-note">The Windows build is the full suite. macOS and Linux builds are smaller builds for the app window and Spotify account tools.</p>
+          </div>
+          <div class="table-wrap">
+            <table class="compat-table">
+              <thead>
+                <tr><th scope="col">Feature</th><th scope="col">Windows 10 / 11</th><th scope="col">macOS</th><th scope="col">Linux x64</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Knarstrap app window and dark UI</td><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td><td><span class="yes">Yes</span></td></tr>
+                <tr><td>Launch Roblox Player directly and apply FastFlags</td><td><span class="yes">Yes</span></td><td><span class="no">No</span></td><td><span class="no">No</span></td></tr>
+                <tr><td>FPS Boost profiles, caps, textures and boosters</td><td><span class="yes">Yes</span> <small>needs Corestrap</small></td><td><span class="no">No</span></td><td><span class="no">No</span></td></tr>
+                <tr><td>Join by place ID, game link or private server code</td><td><span class="yes">Yes</span></td><td><span class="no">No</span></td><td><span class="no">No</span></td></tr>
+                <tr><td>Skies, in-game weather, <code>.pirxcy</code> import and cache packs</td><td><span class="yes">Yes</span> <small>needs rbxcache</small></td><td><span class="no">No</span></td><td><span class="no">No</span></td></tr>
+                <tr><td>Spotify on-PC controls and mini overlay</td><td><span class="yes">Yes</span></td><td><span class="no">No</span></td><td><span class="no">No</span></td></tr>
+                <tr><td>Spotify account search, playlists and open-in-app</td><td><span class="yes">Yes</span></td><td><span class="partial">Included</span></td><td><span class="partial">Included</span></td></tr>
+                <tr><td>Needs Corestrap, rbxcache and Roblox Player</td><td><span class="yes">Yes</span></td><td><span class="no">No</span></td><td><span class="no">No</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="promise-card reveal">
+          <div class="promise-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 2.9 8.4 7 10 4.1-1.6 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg>
+          </div>
+          <div>
+            <h3>What Knarstrap does not do</h3>
+            <p>Knarstrap does not inject code into Roblox, hook the game or cheat. FPS Boost writes plain FastFlags. Skies and weather use rbxcache, which rewrites shader and cache files on your PC. Weather is drawn by the game engine in the sky, not over your screen. The only overlay is the optional Spotify mini card.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section section-alt" id="features">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Six pages, one window</p>
+          <h2>Everything in Knarstrap</h2>
+          <p>Each page does one job and shows its status at a glance. The sidebar moves between them, and the Spotify mini player stays at the bottom while you play.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card reveal">
+            <div class="feature-top"><span class="feature-ico"><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7v8.5h-5.6v-5.2H9.1v5.2H3.5z"/></svg></span><span class="feature-num">01</span></div>
+            <h3>Home — launch, join, save</h3>
+            <p>One large <b>Launch Roblox</b> button starts Roblox Player with your flags already in place. Join a game by place ID, a <code>roblox.com/games/...</code> link or a <code>roblox://</code> link, add a private server code, and save games you play often to a favorites list.</p>
+            <div class="feature-chips"><span>Live status</span><span>FPS boost score</span><span>Favorites</span></div>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-top"><span class="feature-ico"><svg viewBox="0 0 24 24"><path d="M13.4 2.7 6.2 13.1h4.5L9.4 21.3l7.9-11.2h-4.8z"/></svg></span><span class="feature-num">02</span></div>
+            <h3>FPS Boost — frame rate, fast</h3>
+            <p>Three one-click profiles, a frame rate cap picker, five texture quality levels and ten single switches. A boost meter shows how many of the twelve boost groups are on. Blurry textures and Blurry meshes use the strong Fishstrap flag set, plus more.</p>
+            <div class="feature-chips"><span>Max FPS</span><span>Potato</span><span>Balanced</span><span>Blurry</span></div>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-top"><span class="feature-ico"><svg viewBox="0 0 24 24"><path d="M6.6 18.3a4.2 4.2 0 0 1-.5-8.4 5.9 5.9 0 0 1 11.3 1.5 3.6 3.6 0 0 1-.7 6.9z"/><path d="M8 21h.01M12 21h.01M16 21h.01"/></svg></span><span class="feature-num">03</span></div>
+            <h3>Skies &amp; Weather — a new sky</h3>
+            <p>Switch Roblox's sky shader on your PC. Pick a real in-game weather shader (Snow, Rain, Storm or Winter Night) or an animated featured sky. Import <code>.pirxcy</code> skies and manage cache packs that swap textures, sounds and cached assets.</p>
+            <div class="feature-chips"><span>22 shaders</span><span>.pirxcy import</span><span>Cache packs</span></div>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-top"><span class="feature-ico"><svg viewBox="0 0 24 24"><path d="M4 7h8.2M17 7h3M4 17h3M11.8 17H20"/><circle cx="14.5" cy="7" r="2.4"/><circle cx="9.3" cy="17" r="2.4"/></svg></span><span class="feature-num">04</span></div>
+            <h3>FastFlags — total control</h3>
+            <p>Turn on a preset or edit the full flag list. Add any flag name and value, change values, remove one flag or clear them all. Knarstrap saves every change to Corestrap's <code>ClientAppSettings.json</code>, and shows the exact file path it uses.</p>
+            <div class="feature-chips"><span>11 presets</span><span>Full editor</span><span>Add any flag</span></div>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-top"><span class="feature-ico"><svg viewBox="0 0 24 24"><path d="M9.2 18V6l10-2.4v11.6"/><circle cx="6.7" cy="18.3" r="2.6"/><circle cx="16.7" cy="15.7" r="2.6"/></svg></span><span class="feature-num">05</span></div>
+            <h3>Spotify — your soundtrack</h3>
+            <p>On Windows, control the Spotify app on your PC without an API key. Play, pause, skip and see what is playing, turn on a small always-on-top mini overlay, or connect your own Spotify developer app to search songs and playlists inside Knarstrap.</p>
+            <div class="feature-chips"><span>Media controls</span><span>Mini overlay</span><span>Search &amp; playlists</span></div>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-top"><span class="feature-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/></svg></span><span class="feature-num">06</span></div>
+            <h3>Settings — see every path</h3>
+            <p>Check if Knarstrap found <code>rbxcache.exe</code>, Corestrap's flag file and Roblox Player. Browse to rbxcache if it is in a custom folder. Copy the Spotify redirect URI, set your Client ID and read a short recap of how the app fits together.</p>
+            <div class="feature-chips"><span>Path checks</span><span>Spotify setup</span><span>Plain explanations</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FPS BOOST DETAIL -->
+    <section class="section" id="boost">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">FPS Boost</p>
+          <h2>Every switch, explained.</h2>
+          <p>Knarstrap writes plain FastFlags. Pick a profile when you want a full setup in one click, or build your own with the cap, texture level and single boosters. Close Roblox before you change flags.</p>
+        </div>
+
+        <div class="boost-grid">
+          <div class="panel profile-panel reveal">
+            <div class="panel-head">
+              <div>
+                <h3>One-click profiles</h3>
+                <p>Click a profile to turn all of its flags on. Click the active profile again to turn it off. A new profile replaces the flags of the other profiles.</p>
+              </div>
+              <span class="pill">click to apply</span>
+            </div>
+
+            <div class="tabs" role="tablist" aria-label="Knarstrap FPS profiles">
+              <button class="tab active" id="tab-max" type="button" role="tab" aria-selected="true" aria-controls="panel-max" data-tab="max">Max FPS</button>
+              <button class="tab" id="tab-potato" type="button" role="tab" aria-selected="false" aria-controls="panel-potato" data-tab="potato" tabindex="-1">Potato</button>
+              <button class="tab" id="tab-balanced" type="button" role="tab" aria-selected="false" aria-controls="panel-balanced" data-tab="balanced" tabindex="-1">Balanced</button>
+            </div>
+
+            <div class="tab-panel active" id="panel-max" role="tabpanel" aria-labelledby="tab-max" data-panel="max">
+              <div class="profile-title-row"><h4>Max FPS</h4><span class="profile-tag">All in</span></div>
+              <p class="profile-desc">Every booster except Direct3D 11, an uncapped frame rate, and Blurry textures. 37 FastFlags in total. This is the strongest general boost.</p>
+              <dl class="profile-facts">
+                <div><dt>FastFlags</dt><dd>37</dd></div>
+                <div><dt>Frame cap</dt><dd>Uncapped</dd></div>
+                <div><dt>Textures</dt><dd>Blurry</dd></div>
+              </dl>
+              <ul class="tick-list">
+                <li>Gray sky</li>
+                <li>Blurry meshes</li>
+                <li>No shadows or lighting detail</li>
+                <li>No grass or terrain detail</li>
+                <li>Low animation detail</li>
+                <li>No post-processing</li>
+                <li>No anti-aliasing</li>
+                <li>Lowest graphics quality</li>
+                <li>Exclusive fullscreen</li>
+              </ul>
+            </div>
+
+            <div class="tab-panel" id="panel-potato" role="tabpanel" aria-labelledby="tab-potato" data-panel="potato" hidden>
+              <div class="profile-title-row"><h4>Potato</h4><span class="profile-tag">Low-end PC</span></div>
+              <p class="profile-desc">The low-end setup: gray sky, blurry textures and meshes, no shadows, no grass, no post-processing, no anti-aliasing, lowest graphics quality and an uncapped frame rate. 33 FastFlags in total.</p>
+              <dl class="profile-facts">
+                <div><dt>FastFlags</dt><dd>33</dd></div>
+                <div><dt>Frame cap</dt><dd>Uncapped</dd></div>
+                <div><dt>Textures</dt><dd>Blurry</dd></div>
+              </dl>
+              <ul class="tick-list">
+                <li>Gray sky</li>
+                <li>Blurry meshes</li>
+                <li>No shadows or lighting detail</li>
+                <li>No grass or terrain detail</li>
+                <li>No post-processing</li>
+                <li>No anti-aliasing</li>
+                <li>Lowest graphics quality</li>
+              </ul>
+            </div>
+
+            <div class="tab-panel" id="panel-balanced" role="tabpanel" aria-labelledby="tab-balanced" data-panel="balanced" hidden>
+              <div class="profile-title-row"><h4>Balanced</h4><span class="profile-tag">Everyday</span></div>
+              <p class="profile-desc">Low textures, no post-processing and an uncapped frame rate. Keeps the sky and mesh detail. 6 FastFlags in total.</p>
+              <dl class="profile-facts">
+                <div><dt>FastFlags</dt><dd>6</dd></div>
+                <div><dt>Frame cap</dt><dd>Uncapped</dd></div>
+                <div><dt>Textures</dt><dd>Low</dd></div>
+              </dl>
+              <ul class="tick-list">
+                <li>No post-processing</li>
+                <li>Low texture quality</li>
+                <li>Uncapped frame rate</li>
+              </ul>
+            </div>
+            <p class="panel-foot">Direct3D 11 is never part of a profile. It helps some PCs and slows others, so test it on its own.</p>
+          </div>
+
+          <div class="boost-side">
+            <div class="panel reveal">
+              <div class="panel-head"><h3>Frame rate cap</h3><span class="pill">FPS</span></div>
+              <p>Roblox limits itself to 60 FPS by default. Pick a higher cap or remove it. Click the active choice again to return to the default. A higher cap needs more GPU power and can make heat or screen tearing.</p>
+              <div class="cap-row" aria-label="Frame rate cap choices">
+                <span>60</span><span>120</span><span>144</span><span>240</span><span class="cap-hot">Uncapped</span>
+              </div>
+              <p class="small">Uncapped writes <code>DFIntTaskSchedulerTargetFps</code> = <code>2147483647</code> and sets <code>FFlagTaskSchedulerLimitTargetFpsTo2402</code> to <code>False</code>.</p>
+            </div>
+
+            <div class="panel reveal">
+              <div class="panel-head"><h3>Texture quality</h3><span class="pill">5 levels</span></div>
+              <ul class="level-list">
+                <li><span class="level-name">Game setting</span><span class="level-desc">Leaves texture quality to each game.</span></li>
+                <li class="level-high"><span class="level-name">Blurry</span><span class="level-desc">Lowest resolution, skipped mip levels and empty detail tables. The strongest blur and the biggest saving.</span></li>
+                <li><span class="level-name">Low</span><span class="level-desc">Low texture resolution override only. A small FPS gain.</span></li>
+                <li><span class="level-name">Medium</span><span class="level-desc">Balanced texture quality.</span></li>
+                <li><span class="level-name">High</span><span class="level-desc">Full texture quality. The slowest option.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="subhead reveal">The 10 boosters</h3>
+        <div class="booster-grid">
+          <article class="booster-card reveal"><div class="booster-top"><span class="booster-num">01</span><span class="booster-flags">1 flag</span></div><h4>Gray sky</h4><p>Replaces the sky with a flat gray sky. The GPU draws less sky detail.</p></article>
+          <article class="booster-card reveal"><div class="booster-top"><span class="booster-num">02</span><span class="booster-flags">8 flags</span></div><h4>Blurry meshes</h4><p>Drops parts, meshes and solid models to the lowest detail level. Round parts look blocky and soft.</p></article>
+          <article class="booster-card reveal"><div class="booster-top"><span class="booster-num">03</span><span class="booster-flags">6 flags</span></div><h4>No shadows or lighting detail</h4><p>Turns off sun shadows and ambient occlusion. Parts use flat, simple lighting.</p></article>
+          <article class="booster-card reveal"><div class="booster-top"><span class="booster-num">04</span><span class="booster-flags">4 flags</span></div><h4>No grass or terrain detail</h4><p>Removes grass, wind motion and high-detail terrain textures.</p></article>
+          <article class="booster-card reveal"><div class="booster-top"><span class="booster-num">05</span><span class="booster-flags">3 flags</span></div><h4>Low animation detail</h4><p>Uses the lowest animation detail for characters and parts.</p></article>
+          <article class="booster-card reveal"><div class="booster-top"><span class="booster-num">06</span><span class="booster-flags">2 flags</span></div><h4>No post-processing</h4><p>Turns off bloom, blur, sun rays, menu blur and other camera effects.</p></article>
+          <article class="booster-card reveal"><div class="booster-top"><span class="booster-num">07</span><span class="booster-flags">2 flags</span></div><h4>No anti-aliasing</h4><p>Turns off MSAA smoothing. Edges look rougher and frames draw faster.</p></article>
+          <article class="booster-card reveal"><div class="booster-top"><span class="booster-num">08</span><span class="booster-flags">1 flag</span></div><h4>Lowest graphics quality</h4><p>Forces graphics quality 1 of 10. Fewer lights, shadows and effects.</p></article>
+          <article class="booster-card reveal"><div class="booster-top"><span class="booster-num">09</span><span class="booster-flags">1 flag</span></div><h4>Exclusive fullscreen</h4><p>Makes Alt+Enter use true fullscreen. This can raise the frame rate on some PCs.</p></article>
+          <article class="booster-card reveal"><div class="booster-top"><span class="booster-num">10</span><span class="booster-flags">1 flag</span></div><h4>Direct3D 11 renderer</h4><p>Forces the Direct3D 11 renderer. It helps some PCs and slows others, so test it.</p></article>
+        </div>
+
+        <details class="flag-details reveal">
+          <summary>
+            <span><strong>How Blurry textures and Blurry meshes work</strong><small>See the exact FastFlags behind the strongest visual setting</small></span>
+            <span class="sum-ico" aria-hidden="true">+</span>
+          </summary>
+          <div class="flag-details-body">
+            <div class="flag-group">
+              <h4>Blurry textures <span>7 flags</span></h4>
+              <p>Sets the lowest texture resolution, skips mip levels, cuts texture jobs and clears the extra detail tables. This is the Fishstrap blur set, plus more.</p>
+              <div class="flag-table">
+                <div><code>DFFlagTextureQualityOverrideEnabled</code><span>True</span></div>
+                <div><code>DFIntTextureQualityOverride</code><span>0</span></div>
+                <div><code>FIntTextureCompositorLowResFactor</code><span>1</span></div>
+                <div><code>FIntDebugTextureManagerSkipMips</code><span>-1</span></div>
+                <div><code>DFIntTextureCompositorActiveJobs</code><span>0</span></div>
+                <div><code>FStringPartTexturePackTablePre2022</code><span>(empty)</span></div>
+                <div><code>FStringTerrainMaterialTable2022</code><span>(empty)</span></div>
+              </div>
+            </div>
+            <div class="flag-group">
+              <h4>Blurry meshes <span>8 flags</span></h4>
+              <p>Drops parts, meshes and CSG solid models to the lowest level of detail and shrinks viewport frames. The flags come from the Fishstrap FPS flag set on this PC, plus more.</p>
+              <div class="flag-table">
+                <div><code>DFIntCSGLevelOfDetailSwitchingDistance</code><span>0</span></div>
+                <div><code>DFIntCSGLevelOfDetailSwitchingDistanceL12</code><span>0</span></div>
+                <div><code>DFIntCSGLevelOfDetailSwitchingDistanceL23</code><span>0</span></div>
+                <div><code>DFIntCSGLevelOfDetailSwitchingDistanceL34</code><span>0</span></div>
+                <div><code>DFIntCSGLevelOfDetailSwitchingDistanceStatic</code><span>0</span></div>
+                <div><code>DFIntCSGv2LodsToGenerate</code><span>0</span></div>
+                <div><code>FIntCSGVoxelizerFadeRadius</code><span>0</span></div>
+                <div><code>FIntViewportFrameMaxSize</code><span>0</span></div>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <div class="callout callout-info reveal">
+          <span class="callout-ico" aria-hidden="true">i</span>
+          <p><b>Boost meter:</b> the app counts 12 groups: the 10 boosters, the frame cap and the texture level. Max FPS turns on 11 of 12 groups (92%), because Direct3D 11 stays off. Flags are saved to Corestrap right away, but they only apply the next time Roblox starts. Roblox can change or remove flags at any time.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKIES -->
+    <section class="section section-alt" id="skies">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Skies &amp; Weather</p>
+          <h2>Change the sky. Add real in-game weather.</h2>
+          <p>Knarstrap runs rbxcache for you. A sky replaces Roblox's sky shader on your PC, for every game. Rain, Snow, Storm and Winter Night are weather shaders: the game engine draws them in the world sky, client-side, only on your PC.</p>
+        </div>
+
+        <div class="weather-grid">
+          <article class="weather-card weather-rain reveal">
+            <div class="weather-art" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><path class="cloud" d="M18 36a9 9 0 0 1-1-17.9A12.5 12.5 0 0 1 41 21a7.8 7.8 0 0 1 2 15.3z"/><path class="drop" d="M21 43l-3 9M32 43l-3 9M43 43l-3 9M52 43l-3 9"/></svg>
+            </div>
+            <h3>Rain</h3>
+            <p>A rain weather shader. The game engine draws rain in the sky and world on your PC.</p>
+            <span class="sky-id">rain</span>
+          </article>
+          <article class="weather-card weather-snow reveal">
+            <div class="weather-art" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><path class="cloud" d="M18 32a9 9 0 0 1-1-17.9A12.5 12.5 0 0 1 41 17a7.8 7.8 0 0 1 2 15.3z"/><g class="flake"><path d="M22 42v11M17.2 44.8l9.6 5.4M26.8 44.8l-9.6 5.4M43 40v11M38.2 42.8l9.6 5.4M47.8 42.8l-9.6 5.4"/></g></svg>
+            </div>
+            <h3>Snow</h3>
+            <p>A snow weather shader with falling snow drawn by the game shader.</p>
+            <span class="sky-id">snow</span>
+          </article>
+          <article class="weather-card weather-storm reveal">
+            <div class="weather-art" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><path class="cloud" d="M16 31a9 9 0 0 1-1-17.9A12.5 12.5 0 0 1 39 16a7.8 7.8 0 0 1 2 15.3z"/><path class="bolt" d="m33 33-7 12h6l-2 11 11-15h-6l4-8z"/></svg>
+            </div>
+            <h3>Storm</h3>
+            <p>A storm weather shader for dark clouds, rain and lightning in the sky.</p>
+            <span class="sky-id">storm</span>
+          </article>
+          <article class="weather-card weather-night reveal">
+            <div class="weather-art" aria-hidden="true">
+              <svg viewBox="0 0 64 64"><path class="moon" d="M39 11a21 21 0 1 0 14 29A17 17 0 0 1 39 11z"/><g class="star"><path d="M15 16v8M11 20h8M51 43v6M48 46h6"/></g></svg>
+            </div>
+            <h3>Winter Night</h3>
+            <p>A cold night sky shader with a winter mood.</p>
+            <span class="sky-id">winternight</span>
+          </article>
+        </div>
+
+        <div class="sky-columns">
+          <div class="panel reveal">
+            <div class="panel-head"><h3>Featured skies</h3><span class="pill">6 shaders</span></div>
+            <p>The animated skies picked for the top of the page.</p>
+            <div class="sky-chips">
+              <span>Neo Tokyo <code>neotokyo</code></span>
+              <span>Aurora <code>aurora</code></span>
+              <span>Visc Aurora <code>viscaurora</code></span>
+              <span>Synthwave <code>synthwave</code></span>
+              <span>Blood Moon <code>bloodmoon</code></span>
+              <span>Shaderpack <code>shaderpack</code></span>
+            </div>
+          </div>
+          <div class="panel reveal">
+            <div class="panel-head"><h3>More skies</h3><span class="pill">12 shaders</span></div>
+            <p>Work-in-progress skies. Some can lower your FPS.</p>
+            <div class="sky-chips">
+              <span>Fireworks <code>fireworks</code></span>
+              <span>Eclipse <code>eclipse</code></span>
+              <span>Volcano <code>volcano</code></span>
+              <span>Balloons <code>balloons</code></span>
+              <span>Autumn <code>autumn</code></span>
+              <span>Rainbow <code>rainbow</code></span>
+              <span>Ringed Planet <code>ringedplanet</code></span>
+              <span>Motivation <code>motivation</code></span>
+              <span>Sakura <code>sakura</code></span>
+              <span>Shooting Stars <code>shootingstars</code></span>
+              <span>Lanterns <code>lanterns</code></span>
+              <span>Sunset Ocean <code>sunsetocean</code></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sky-bottom">
+          <div class="panel reveal">
+            <div class="panel-head"><span class="panel-ico"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg></span><h3>Import .pirxcy skies</h3></div>
+            <p>Use <b>Import .pirxcy sky</b> to pick a custom sky file. Knarstrap opens it in rbxcache. Add the sky in rbxcache's Skies page, then it shows up in Knarstrap for one-click apply.</p>
+          </div>
+          <div class="panel reveal">
+            <div class="panel-head"><span class="panel-ico"><svg viewBox="0 0 24 24"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg></span><h3>Custom caches &amp; packs</h3></div>
+            <p>Packs swap game textures, sounds and other cached assets. Put any pack <code>.json</code> file in the packs folder, then turn packs on or off in the rbxcache manager. Knarstrap shows each pack and if it is on, off or missing.</p>
+          </div>
+          <div class="panel reveal">
+            <div class="panel-head"><span class="panel-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5h.01"/></svg></span><h3>Sky status at a glance</h3></div>
+            <p>The Skies page shows the current shader, a <b>Turn off sky</b> button to put Roblox's own shaders back, and the current sky on the Home page. Applying a sky closes Roblox, and the first build can take a few minutes.</p>
+          </div>
+        </div>
+
+        <div class="callout callout-warn reveal">
+          <span class="callout-ico" aria-hidden="true">!</span>
+          <p><b>Good to know:</b> some games use their own skybox and hide the sky shader. Weather is not an overlay, so nothing is drawn over your screen. A sky shader can lower FPS, so turn it off for competitive games if the frame rate drops.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FASTFLAGS + SETTINGS -->
+    <section class="section" id="flags">
+      <div class="wrap">
+        <div class="split">
+          <div class="split-copy reveal">
+            <p class="kicker">FastFlags</p>
+            <h2>Every flag in reach. Saved to Corestrap.</h2>
+            <p>FastFlags are Roblox engine settings. Knarstrap gives you the same switches as the FPS Boost page as presets, plus a full editor for the whole list. Click a preset to turn it on or off, or add any flag name and value yourself.</p>
+            <div class="flag-presets">
+              <span class="preset-label">Presets on this page</span>
+              <div class="preset-chips">
+                <span class="preset hot">Unlock FPS (uncapped)</span>
+                <span>Gray sky</span><span>Blurry meshes</span><span>No shadows or lighting detail</span><span>No grass or terrain detail</span><span>Low animation detail</span><span>No post-processing</span><span>No anti-aliasing</span><span>Lowest graphics quality</span><span>Exclusive fullscreen</span><span>Direct3D 11 renderer</span>
+              </div>
+            </div>
+            <ul class="check-list">
+              <li>Edit values in place and save the whole list</li>
+              <li>Add a flag by name and value</li>
+              <li>Remove one flag or clear them all</li>
+              <li>See the exact flag file path and how many flags are set</li>
+            </ul>
+            <p class="small">Flags apply the next time Roblox starts. Close Roblox before you change them. Only use flags you trust. Roblox can change or remove flags, and some flags can break a game or make it slower.</p>
+          </div>
+          <div class="split-visual reveal">
+            <div class="code-card">
+              <div class="code-card-top">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span>ClientAppSettings.json</span>
+                <span class="code-pill">Corestrap</span>
+              </div>
+              <pre><code><span class="c-p">{</span>
+  <span class="c-k">"DFIntTaskSchedulerTargetFps"</span>: <span class="c-s">"2147483647"</span>,
+  <span class="c-k">"FFlagTaskSchedulerLimitTargetFpsTo2402"</span>: <span class="c-s">"False"</span>,
+  <span class="c-k">"DFFlagTextureQualityOverrideEnabled"</span>: <span class="c-s">"True"</span>,
+  <span class="c-k">"DFIntTextureQualityOverride"</span>: <span class="c-s">"0"</span>,
+  <span class="c-k">"FIntDebugTextureManagerSkipMips"</span>: <span class="c-s">"-1"</span>,
+  <span class="c-k">"DFIntCSGLevelOfDetailSwitchingDistance"</span>: <span class="c-s">"0"</span>,
+  <span class="c-k">"..."</span>: <span class="c-s">"..."</span>
+<span class="c-p">}</span></code></pre>
+              <div class="code-card-foot">
+                <span class="foot-path">%LOCALAPPDATA%\Bloxstrap\Modifications\ClientSettings\ClientAppSettings.json</span>
+                <span class="saved-dot"><i></i> Saved</span>
+              </div>
+            </div>
+            <div class="path-mini">
+              <div class="path-mini-row"><span class="mini-label">Corestrap flag file</span><code>%LOCALAPPDATA%\Bloxstrap\Modifications\ClientSettings\ClientAppSettings.json</code></div>
+              <div class="path-mini-row"><span class="mini-label">Also checks</span><code>%LOCALAPPDATA%\Corestrap\Modifications\ClientSettings\ClientAppSettings.json</code></div>
+              <div class="path-mini-row"><span class="mini-label">Roblox copy</span><code>%LOCALAPPDATA%\Roblox\Versions\version-…\ClientSettings\ClientAppSettings.json</code></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-panel reveal">
+          <div class="settings-copy">
+            <p class="kicker">Settings</p>
+            <h3>One place to check your paths</h3>
+            <p>The Settings page shows what Knarstrap found and what is missing. If rbxcache is in a custom folder, use <b>Browse</b> to point to <code>rbxcache.exe</code>. You can also copy the exact Spotify redirect URI and save your own Spotify Client ID.</p>
+          </div>
+          <div class="settings-rows">
+            <div class="setting-row"><span class="setting-dot ok"></span><span>rbxcache.exe</span><span class="badge-found">Found</span></div>
+            <div class="setting-row"><span class="setting-dot ok"></span><span>Corestrap flag file</span><span class="badge-found">Found</span></div>
+            <div class="setting-row"><span class="setting-dot ok"></span><span>Roblox Player</span><span class="badge-found">Found</span></div>
+            <div class="setting-row"><span class="setting-dot"></span><span>Spotify redirect URI</span><code>http://127.0.0.1:4381/callback</code></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPOTIFY -->
+    <section class="section section-alt" id="spotify">
+      <div class="wrap">
+        <div class="split split-reverse">
+          <div class="split-visual reveal">
+            <div class="spotify-card">
+              <div class="sp-bar">
+                <span class="sp-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M7.2 9.4c3.2-1 6.8-.7 9.6.9M7.8 12.6c2.6-.8 5.5-.5 7.8.8M8.4 15.7c2-.6 4.1-.4 5.9.6"/></svg></span>
+                <span><small>Spotify on this PC</small><strong>Now playing</strong></span>
+                <span class="sp-keys">Windows</span>
+              </div>
+              <div class="sp-now">
+                <div class="sp-art" aria-hidden="true"><span>♫</span></div>
+                <div class="sp-meta">
+                  <strong>Nothing playing yet</strong>
+                  <span>Open Spotify and play a song. The buttons and mini overlay then control it.</span>
+                </div>
+              </div>
+              <div class="sp-controls" aria-hidden="true">
+                <span class="sp-ctrl"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7-9-5z" transform="rotate(180 12 12)"/><path d="M5 5v14" stroke-width="2.2"/></svg></span>
+                <span class="sp-ctrl main"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg></span>
+                <span class="sp-ctrl"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7-9-5z" transform="rotate(180 12 12)"/><path d="M19 5v14" stroke-width="2.2"/></svg></span>
+              </div>
+              <div class="sp-foot">
+                <span class="sp-btn">Open Spotify app</span>
+                <span class="sp-btn primary">Mini overlay: Off</span>
+              </div>
+            </div>
+            <div class="mini-overlay-mock">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="mo-text">Mini overlay sits on top, in the corner, while you play.</span>
+            </div>
+          </div>
+
+          <div class="split-copy reveal">
+            <p class="kicker">Spotify</p>
+            <h2>Your soundtrack, in reach while you play.</h2>
+            <p>There are two ways to use Spotify in Knarstrap. You can use one or both.</p>
+            <div class="sp-ways">
+              <div class="way-card">
+                <span class="way-tag">Windows · no API key</span>
+                <h3>Spotify on this PC</h3>
+                <p>Controls the Spotify app through Windows media controls. It works with a free Spotify account. Play, pause, go to the previous or next song, and see the song title and artist. The optional mini overlay stays on top of your game in the corner of the screen, and you can drag it anywhere.</p>
+              </div>
+              <div class="way-card">
+                <span class="way-tag">All desktop builds · own Client ID</span>
+                <h3>Spotify account</h3>
+                <p>Connect your own free Spotify developer app to search songs and playlists, see your playlists and open items in Spotify. Playing a song from inside Knarstrap needs Spotify Premium. Search and <b>Open in app</b> work with a free account.</p>
+              </div>
+            </div>
+            <p class="small">The Client ID and Spotify tokens stay on this PC. Knarstrap uses Spotify's sign-in with PKCE and a loopback redirect. Nothing is sent anywhere else.</p>
+          </div>
+        </div>
+
+        <div class="spotify-steps">
+          <div class="steps-card reveal">
+            <div class="panel-head"><h3>Spotify account setup</h3><span class="pill">one time</span></div>
+            <ol class="setup-steps">
+              <li><span class="setup-num">1</span><div><strong>Open the Spotify developer dashboard</strong><p>Go to <code>developer.spotify.com/dashboard</code> and log in. Open the Spotify page in Knarstrap and click the dashboard link there.</p></div></li>
+              <li><span class="setup-num">2</span><div><strong>Create an app</strong><p>Click <b>Create app</b>. Give it any name, for example Knarstrap, and finish the form.</p></div></li>
+              <li><span class="setup-num">3</span><div><strong>Add the redirect URI</strong><p>Click <b>Edit settings</b> and add this Redirect URI exactly. Save it.</p><div class="copy-box"><code>http://127.0.0.1:4381/callback</code></div></div></li>
+              <li><span class="setup-num">4</span><div><strong>Copy your Client ID</strong><p>Copy the app's Client ID and paste it into Knarstrap on the Spotify page or in Settings.</p></div></li>
+              <li><span class="setup-num">5</span><div><strong>Connect and play</strong><p>Click <b>Connect Spotify</b>. Your browser opens the Spotify sign-in page, then returns to Knarstrap. Keep the Spotify app open on your PC.</p></div></li>
+            </ol>
+          </div>
+          <div class="premium-card reveal">
+            <span class="premium-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 14.7 8.5 21 9.4l-4.5 4.4 1 6.2L12 17.1 6.5 20l1-6.2L3 9.4l6.3-.9z"/></svg></span>
+            <h3>Free vs. Premium</h3>
+            <ul class="check-list">
+              <li><b>Free Spotify:</b> on-PC buttons and overlay (Windows), search, playlists and Open in app.</li>
+              <li><b>Spotify Premium:</b> everything above, plus starting songs and playlists from inside Knarstrap.</li>
+            </ul>
+            <p class="small">Knarstrap does not include any Spotify API keys and does not pay for any account. You use your own developer app.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Under the hood</p>
+          <h2>From switch to Roblox in one launch.</h2>
+          <p>This is the part that changed with the latest version: Roblox starts directly, with your flags already in place. Corestrap is where the flags are stored, not a window you have to click through.</p>
+        </div>
+
+        <ol class="pipeline">
+          <li class="pipeline-step reveal">
+            <span class="pipeline-num">01</span>
+            <div class="pipeline-ico"><svg viewBox="0 0 24 24"><path d="M4 7h8.2M17 7h3M4 17h3M11.8 17H20"/><circle cx="14.5" cy="7" r="2.4"/><circle cx="9.3" cy="17" r="2.4"/></svg></div>
+            <h3>Pick your flags</h3>
+            <p>Turn on a profile, a cap, a texture level or single boosters. Knarstrap saves every change to Corestrap's <code>Modifications\ClientSettings\ClientAppSettings.json</code>.</p>
+          </li>
+          <li class="pipeline-step reveal">
+            <span class="pipeline-num">02</span>
+            <div class="pipeline-ico"><svg viewBox="0 0 24 24"><path d="M7 4h8l4 4v12H7z"/><path d="M15 4v4h4M10 13h6M10 16.5h4"/></svg></div>
+            <h3>Press Launch Roblox</h3>
+            <p>Knarstrap copies the flags into the newest Roblox version's <code>ClientSettings</code> folder, sets that file read-only, and starts <code>RobloxPlayerBeta.exe</code> directly.</p>
+          </li>
+          <li class="pipeline-step reveal">
+            <span class="pipeline-num">03</span>
+            <div class="pipeline-ico"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16"/></svg></div>
+            <h3>Roblox reads them on start</h3>
+            <p>The settings apply. No Corestrap window opens. Joining a game works the same way: Knarstrap copies the flags first, then opens the <code>roblox://placeId=…</code> link, with an optional private server code.</p>
+          </li>
+        </ol>
+
+        <div class="how-grid">
+          <div class="panel reveal">
+            <div class="panel-head"><span class="panel-ico"><svg viewBox="0 0 24 24"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg></span><h3>What Knarstrap looks for on Windows</h3></div>
+            <ul class="path-list">
+              <li><span class="path-k">Corestrap flags</span><code>%LOCALAPPDATA%\Bloxstrap\Modifications\ClientSettings\ClientAppSettings.json</code><small>Knarstrap checks the Bloxstrap folder first, then Corestrap.</small></li>
+              <li><span class="path-k">Roblox Player</span><code>%LOCALAPPDATA%\Roblox\Versions\version-*\RobloxPlayerBeta.exe</code><small>The newest version folder is used.</small></li>
+              <li><span class="path-k">rbxcache</span><code>%LOCALAPPDATA%\Programs\rbxcache\rbxcache.exe</code><small>Also searched in the rbxcache folder, Programs, Downloads and Desktop. You can pick it in Settings.</small></li>
+              <li><span class="path-k">rbxcache data</span><code>%LOCALAPPDATA%\rbxcache\</code><small>Skies, packs and settings.</small></li>
+            </ul>
+          </div>
+          <div class="panel reveal">
+            <div class="panel-head"><span class="panel-ico"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 2.9 8.4 7 10 4.1-1.6 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg></span><h3>Privacy, safety and limits</h3></div>
+            <ul class="check-list">
+              <li>No analytics and no telemetry in Knarstrap.</li>
+              <li>Your Spotify Client ID and tokens stay in Knarstrap's user data folder on your PC.</li>
+              <li>No code is injected into Roblox. The only overlay is the optional Spotify mini card.</li>
+              <li>FastFlags and skins can break after a Roblox update. Roblox can change or remove flags at any time.</li>
+              <li>Launch and FastFlags need Windows, Roblox Player and Corestrap. Skies, weather and packs need rbxcache.</li>
+              <li>macOS and Linux builds open the app window and Spotify account tools only.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="under-grid">
+          <div class="under-card reveal"><span>App version</span><strong>1.0.0</strong></div>
+          <div class="under-card reveal"><span>Built with</span><strong>Electron 33</strong></div>
+          <div class="under-card reveal"><span>Builds</span><strong>4 portable packages</strong></div>
+          <div class="under-card reveal"><span>Installer</span><strong>None needed</strong></div>
+          <div class="under-card reveal"><span>Source</span><strong>Plain JavaScript, HTML, CSS</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" id="faq">
+      <div class="wrap faq-wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Questions</p>
+          <h2>Good to know before you download</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item reveal" open>
+            <summary>Does Knarstrap open Corestrap when I press Launch?<span class="sum-ico" aria-hidden="true">+</span></summary>
+            <p>No. Knarstrap copies the FastFlags from Corestrap's flag file into the newest Roblox version folder, then starts Roblox Player directly. Corestrap is only where the flags are stored. No Corestrap window opens.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Why do my textures look blurry?<span class="sum-ico" aria-hidden="true">+</span></summary>
+            <p>Pick <b>Blurry</b> under Texture quality and turn on <b>Blurry meshes</b>. Blurry sets the texture override with 7 flags: lowest resolution, skipped mip levels and empty detail tables. Blurry meshes sets 8 level-of-detail flags to 0, so parts and solid models drop to the lowest detail. Close Roblox, then start it through Knarstrap with Corestrap installed. The flags apply when Roblox starts.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Which download should I pick?<span class="sum-ico" aria-hidden="true">+</span></summary>
+            <p>On Windows 10 or 11, pick <b>Windows 10 / 11 (x64)</b>. On a Mac with an M-series chip, pick <b>macOS Apple silicon</b>. On an older Intel Mac, pick <b>macOS Intel</b>. On a 64-bit Linux desktop, pick <b>Linux x64</b>. See the support table above for what each build includes.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Do I need Corestrap and rbxcache?<span class="sum-ico" aria-hidden="true">+</span></summary>
+            <p>Only for the features that use them. FPS Boost, FastFlags and launch need Corestrap and Roblox Player on Windows. Skies, weather, <code>.pirxcy</code> import and cache packs need rbxcache. Spotify account tools and the app window work without them. The app shows what it found on the Home and Settings pages.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Is Knarstrap safe? Can I get banned?<span class="sum-ico" aria-hidden="true">+</span></summary>
+            <p>Knarstrap does not inject code into Roblox and does not cheat. It writes plain FastFlags and runs rbxcache's shader and cache tools. That said, Roblox can change or remove flags at any time, and you use mods at your own risk. Follow Roblox's rules and only use flags and packs you trust.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Why does Windows or macOS warn about the app?<span class="sum-ico" aria-hidden="true">+</span></summary>
+            <p>The builds are not code-signed. Windows SmartScreen may show a warning: click <b>More info</b> → <b>Run anyway</b> only if you trust the source. On macOS, right-click <code>Knarstrap.app</code> → <b>Open</b>, or allow it under <b>System Settings → Privacy &amp; Security</b>.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Does Spotify need Premium?<span class="sum-ico" aria-hidden="true">+</span></summary>
+            <p>For Spotify on this PC (Windows controls and mini overlay), no. It works with a free Spotify account and needs no API key. You can also search songs and playlists with your own Spotify developer app and a free account. Starting a song or playlist from inside Knarstrap needs Spotify Premium. <b>Open in app</b> works without Premium.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Why do the Linux and macOS builds not launch Roblox?<span class="sum-ico" aria-hidden="true">+</span></summary>
+            <p>Corestrap and rbxcache are Windows tools, and Roblox has no official Linux client. The macOS and Linux builds open the Knarstrap app window and its optional Spotify account tools. For Roblox launch, FastFlags, FPS Boost, skies and weather, use the Windows build.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>How do I build Knarstrap from source?<span class="sum-ico" aria-hidden="true">+</span></summary>
+            <p>Install Node.js 22 or newer and Python 3, then run <code>npm install</code> and <code>npm start</code> to open the app. <code>npm run package</code> makes the older Windows folder build. <code>npm run release</code> makes all four archives in <code>docs/downloads</code> and writes <code>SHA256SUMS.txt</code>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Knarstrap home">
+          <img src="assets/icon.svg" alt="" width="40" height="40">
+          <span class="brand-text"><strong>Knarstrap</strong><small>Roblox performance suite</small></span>
+        </a>
+        <p>FastFlags, FPS Boost, blurry textures and meshes, skies, weather and Spotify in one portable desktop window.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="#download">Download</a>
+        <a href="#features">Features</a>
+        <a href="#boost">FPS Boost</a>
+        <a href="#skies">Skies &amp; Weather</a>
+        <a href="#flags">FastFlags</a>
+        <a href="#spotify">Spotify</a>
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Downloads</h4>
+        <a data-release="Knarstrap-1.0.0-Windows-x64.zip" href="downloads/Knarstrap-1.0.0-Windows-x64.zip" download>Windows 10 / 11 x64</a>
+        <a data-release="Knarstrap-1.0.0-macOS-arm64.zip" href="downloads/Knarstrap-1.0.0-macOS-arm64.zip" download>macOS Apple silicon</a>
+        <a data-release="Knarstrap-1.0.0-macOS-x64.zip" href="downloads/Knarstrap-1.0.0-macOS-x64.zip" download>macOS Intel</a>
+        <a data-release="Knarstrap-1.0.0-Linux-x64.tar.gz" href="downloads/Knarstrap-1.0.0-Linux-x64.tar.gz" download>Linux x64</a>
+        <a data-release="SHA256SUMS.txt" href="downloads/SHA256SUMS.txt" download>SHA-256 checksums</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a data-source-link href="#" target="_blank" rel="noopener" hidden>Source on GitHub</a>
+        <a data-releases-link href="#" target="_blank" rel="noopener" hidden>All releases</a>
+        <a href="#how">How launch works</a>
+        <a href="#download">System support</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>Knarstrap 1.0.0. Not affiliated with Roblox Corporation, Corestrap, Bloxstrap, rbxcache or Spotify. Roblox is a trademark of Roblox Corporation. Spotify is a trademark of Spotify AB.</p>
+      <p>Built with Electron 33. Stay safe and only use files and flags you trust.</p>
+    </div>
+  </footer>
+</body>
+</html>

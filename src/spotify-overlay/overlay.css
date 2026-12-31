@@ -1,0 +1,71 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  user-select: none;
+}
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 64px;
+  margin: 5px 6px;
+  padding: 0 10px;
+  border-radius: 14px;
+  background: rgba(9, 18, 38, 0.93);
+  border: 1px solid rgba(110, 168, 255, 0.5);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  -webkit-app-region: drag;
+}
+.art {
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  color: #cfe2ff;
+  background: radial-gradient(circle at 50% 46%, #01030a 0 26%, #1d4aa8 54%, #6ea8ff 68%, rgba(40, 90, 190, 0.25) 78%);
+  border: 1px solid rgba(110, 168, 255, 0.35);
+}
+.meta { min-width: 0; flex: 1; }
+.title {
+  font-family: "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #eef4ff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.artist {
+  font-size: 11.5px;
+  color: #93a6c9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ctrls { display: flex; align-items: center; gap: 4px; -webkit-app-region: no-drag; }
+.ctrls button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(30, 56, 104, 0.85);
+  color: #e6f0ff;
+  font-size: 12px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.ctrls button:hover { background: rgba(44, 78, 140, 0.95); }
+.ctrls button.main { width: 34px; height: 34px; background: #3f7fe0; color: #fff; font-size: 14px; }
+.ctrls button.main:hover { background: #4f8df0; }
+.ctrls button.close { background: transparent; color: #8fa4c8; font-size: 11px; }
+.ctrls button.close:hover { background: rgba(64, 34, 40, 0.9); color: #f0bcbc; }
