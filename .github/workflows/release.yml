@@ -17,12 +17,15 @@ jobs:
         include:
           - name: Windows x64
             os: windows-latest
+            artifact: windows-x64
             targets: win32-x64
           - name: Linux x64
             os: ubuntu-latest
+            artifact: linux-x64
             targets: linux-x64
           - name: macOS Intel and Apple silicon
             os: macos-latest
+            artifact: macos-x64-arm64
             targets: darwin-x64,darwin-arm64
     steps:
       - name: Get the code
@@ -43,12 +46,12 @@ jobs:
         run: npm ci
 
       - name: Build the downloads
-        run: node scripts/build-releases.mjs --targets=${{ matrix.targets }} --no-checksums --out=release
+        run: node scripts/build-releases.mjs --targets=${{ matrix.targets }} --no-checksums --out=release --downloads=release
 
       - name: Save the downloads
         uses: actions/upload-artifact@v4
         with:
-          name: Knarstrap-${{ matrix.targets }}
+          name: Knarstrap-${{ matrix.artifact }}
           path: |
             release/Knarstrap-*.zip
             release/Knarstrap-*.tar.gz
